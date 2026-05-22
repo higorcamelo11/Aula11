@@ -1,0 +1,48 @@
+CREATE DATABASE bd_aula11_banco;
+
+
+USE bd_aula11_banco;
+
+CREATE TABLE tb_produtos (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	produto VARCHAR(255),
+	preco DECIMAL(10, 2),
+	vendidos INT
+);
+
+
+
+
+LOAD DATA INFILE 'C:\\Users\\higor.camelo\\Documents\\BigData\\ALGORITMOS\\AULA_11\\base1.csv'
+INTO TABLE tb_produtos
+FIELDS TERMINATED BY ';'
+OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS
+(produto, preco, vendidos);
+
+SELECT * FROM tb_produtos;
+SELECT * FROM tb_produtos LIMIT 20;
+
+
+CREATE TABLE tb_roupa (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	Descricao_Produto VARCHAR(255),
+	Categoria VARCHAR(255),
+	Cor VARCHAR(255),
+	Tamanho VARCHAR(255),
+	Material VARCHAR(255),
+	Preco_Venda DECIMAL(10, 2),
+	Custo_unitario DECIMAL(10, 2),
+	Quantidade_Estoque INT,
+	Ano_Lancamento INT
+);
+
+
+LOAD DATA INFILE 'C:\\Users\\higor.camelo\\Documents\\BigData\\ALGORITMOS\\AULA_11\\loja_roupas.csv'
+INTO TABLE tb_roupa
+FIELDS TERMINATED BY ';'
+OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS
+(Descricao_Produto, Categoria, Cor, Tamanho, Material, Preco_Venda, Custo_unitario, Quantidade_Estoque, Ano_Lancamento);
